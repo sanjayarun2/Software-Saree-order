@@ -124,7 +124,10 @@ BEGIN
     RAISE EXCEPTION 'not platform ops' USING ERRCODE = '42501';
   END IF;
 
-  SELECT COALESCE(jsonb_agg(row_data ORDER BY (row_data->>'orderCount')::int DESC), '[]'::jsonb)
+  SELECT COALESCE(
+    jsonb_agg(row_data ORDER BY (row_data->>'lastSignInAt') DESC NULLS LAST),
+    '[]'::jsonb
+  )
   INTO v_rows
   FROM (
     SELECT jsonb_build_object(
@@ -138,9 +141,12 @@ BEGIN
       'pendingCount', COALESCE(oc.pending_cnt, 0),
       'despatchedCount', COALESCE(oc.despatched_cnt, 0),
       'lastOrderAt', oc.last_at,
+      'lastSignInAt', au.last_sign_in_at,
+      'signedUpAt', au.created_at,
       'updatedAt', up.updated_at
     ) AS row_data
     FROM public.user_profiles up
+    LEFT JOIN auth.users au ON au.id = up.user_id
     LEFT JOIN LATERAL (
       SELECT
         COUNT(*)::int AS cnt,

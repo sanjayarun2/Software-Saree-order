@@ -37,6 +37,8 @@ export type OpsShop = {
   pendingCount: number;
   despatchedCount: number;
   lastOrderAt: string | null;
+  lastSignInAt: string | null;
+  signedUpAt: string | null;
   updatedAt: string | null;
 };
 
@@ -92,6 +94,8 @@ export async function fetchShops(): Promise<OpsShop[]> {
     pendingCount: Number(r.pendingCount || 0),
     despatchedCount: Number(r.despatchedCount || 0),
     lastOrderAt: (r.lastOrderAt as string) || null,
+    lastSignInAt: (r.lastSignInAt as string) || null,
+    signedUpAt: (r.signedUpAt as string) || null,
     updatedAt: (r.updatedAt as string) || null,
   }));
 }

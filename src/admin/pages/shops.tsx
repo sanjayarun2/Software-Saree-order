@@ -12,6 +12,11 @@ import type { OpsShop } from "../providers/api";
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
+function fmtIst(v: string | null | undefined) {
+  if (!v) return "—";
+  return dayjs(v).tz("Asia/Kolkata").format("DD MMM YYYY, hh:mm a");
+}
+
 export const ShopList = () => {
   const navigate = useNavigate();
   const [q, setQ] = useState("");
@@ -40,7 +45,7 @@ export const ShopList = () => {
       headerProps={{
         subTitle: (
           <Typography.Text type="secondary">
-            All client users (orderbook shops)
+            Sorted by last APK / app sign-in (IST)
           </Typography.Text>
         ),
       }}
@@ -58,7 +63,7 @@ export const ShopList = () => {
         {...tableProps}
         dataSource={data}
         rowKey="id"
-        scroll={{ x: 900 }}
+        scroll={{ x: 1100 }}
         onRow={(r) => ({
           onClick: () => navigate(`/orders?shopId=${r.shopId}&range=all`),
           style: { cursor: "pointer" },
@@ -70,24 +75,27 @@ export const ShopList = () => {
         <Table.Column
           dataIndex="productCodePrefix"
           title="Prefix"
-          width={100}
+          width={90}
         />
-        <Table.Column dataIndex="orderCount" title="Orders" width={90} />
-        <Table.Column dataIndex="pendingCount" title="Pending" width={90} />
         <Table.Column
-          dataIndex="despatchedCount"
-          title="Despatched"
-          width={110}
+          dataIndex="lastSignInAt"
+          title="Last login"
+          width={170}
+          render={(v: string | null) => fmtIst(v)}
         />
+        <Table.Column
+          dataIndex="signedUpAt"
+          title="Signed up"
+          width={170}
+          render={(v: string | null) => fmtIst(v)}
+        />
+        <Table.Column dataIndex="orderCount" title="Orders" width={80} />
+        <Table.Column dataIndex="pendingCount" title="Pending" width={80} />
         <Table.Column
           dataIndex="lastOrderAt"
           title="Last order"
           width={170}
-          render={(v: string | null) =>
-            v
-              ? dayjs(v).tz("Asia/Kolkata").format("DD MMM YYYY, hh:mm a")
-              : "—"
-          }
+          render={(v: string | null) => fmtIst(v)}
         />
       </Table>
     </List>
