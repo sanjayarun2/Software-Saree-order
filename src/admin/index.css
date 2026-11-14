@@ -1,0 +1,56 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap");
+
+.ob-admin-root {
+  min-height: 100vh;
+  background: #f3f7f6;
+  color: #0f172a;
+  font-family: "DM Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+.ob-admin-root .ob-admin-brand-mark {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0f766e, #115e59);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ob-admin-login-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(15, 118, 110, 0.18), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(15, 23, 42, 0.08), transparent 35%),
+    linear-gradient(160deg, #ecfdf5 0%, #f8fafc 45%, #e2e8f0 100%);
+}
+
+.ob-admin-login-card {
+  width: min(100%, 400px);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 118, 110, 0.12);
+}
+
+.ob-admin-page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ob-admin-root .ant-layout-sider {
+  background: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+  .ob-admin-page-head {
+    flex-direction: column;
+  }
+}

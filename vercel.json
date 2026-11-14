@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/admin/orders/show/:id",
+      "destination": "/admin/orders/show/_/"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/admin/"
+    }
+  ]
+}

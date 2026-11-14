@@ -19,6 +19,7 @@ const NO_NAV_ROUTES = [
   "/verify-success",
   "/complete-mobile",
   "/auth/callback",
+  "/admin",
 ];
 
 const AUTO_COLLAPSE_MS = 5000;
@@ -96,6 +97,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!user || !hasPendingMobileCompletion()) return;
     if (pathname?.startsWith("/complete-mobile")) return;
+    if (pathname?.startsWith("/admin")) return;
     router.replace("/complete-mobile/");
   }, [user, pathname, router]);
 

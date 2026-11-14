@@ -1,0 +1,48 @@
+{
+  "slug": "orderbook",
+  "name": "Saree Order Book",
+  "product": "software-saree-order",
+  "public_url": "https://orderbook.velosoft.in",
+  "github": {
+    "owner": "sanjayarun2",
+    "repo": "Software-Saree-order",
+    "url": "https://github.com/sanjayarun2/Software-Saree-order"
+  },
+  "vercel": {
+    "username": "sanjayarun2",
+    "email": "eee2015arunkumar.kn15@gmail.com",
+    "user_id": "N1XepwfRk5QgR10996nFXzrU",
+    "team_slug": "sanjayarun2s-projects",
+    "team_id": "team_2fxXn9CDlSBmZdHrLFTYb3yl",
+    "project_name": "software-saree-order",
+    "project_id": "prj_5ogisxuFeUPaaksyyOLDJApYe3kC",
+    "domains": [
+      "orderbook.velosoft.in",
+      "software-saree-order.vercel.app"
+    ]
+  },
+  "dns": {
+    "zone": "velosoft.in",
+    "record": "orderbook.velosoft.in",
+    "type": "CNAME",
+    "content": "cname.vercel-dns.com",
+    "proxied": false
+  },
+  "supabase": {
+    "project_ref": "rzwbpjjayarptlwjfpzm",
+    "url": "https://rzwbpjjayarptlwjfpzm.supabase.co",
+    "mcp_server": "supabase-orderbook",
+    "mcp_namespace": "user-supabase-orderbook",
+    "notes": "Dedicated MCP — do not use user-supabase (azqgyxdzwlhdmjvkngbs / other products)."
+  },
+  "forbid_accounts": [
+    "thrycoproduct",
+    "thrycoproduct-1665",
+    "thryco",
+    "priyasareesonline-6565",
+    "priyasareesonline-create",
+    "avsareesav-creator",
+    "sanjaycyberaudit-svg"
+  ],
+  "notes": "Orderbook-only identity. Never mix with Thryco/Priya/shop accounts. Vercel MCP: user-vercel as sanjayarun2. Supabase MCP: user-supabase-orderbook (rzwbpjjayarptlwjfpzm) — never user-supabase."
+}
