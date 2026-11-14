@@ -51,23 +51,25 @@ BEGIN
     RAISE EXCEPTION 'not platform ops' USING ERRCODE = '42501';
   END IF;
 
-  WITH filtered AS (
-    SELECT o.*
-    FROM public.orders o
-    WHERE o.created_at >= p_since
-      AND (p_until IS NULL OR o.created_at < p_until)
-  ),
-  totals AS (
-    SELECT
-      COUNT(*)::int AS "orderCount",
-      COUNT(*) FILTER (WHERE status = 'PENDING')::int AS "pendingCount",
-      COUNT(*) FILTER (WHERE status = 'DESPATCHED')::int AS "despatchedCount",
-      COUNT(*) FILTER (WHERE payment_status = 'paid')::int AS "paidCount",
-      COUNT(*) FILTER (WHERE payment_status = 'unpaid')::int AS "unpaidCount",
-      (SELECT COUNT(*)::int FROM public.user_profiles)::int AS "shopCount"
-    FROM filtered
-  ),
-  per_shop AS (
+  SELECT jsonb_build_object(
+    'orderCount', COUNT(*)::int,
+    'pendingCount', COUNT(*) FILTER (WHERE status = 'PENDING')::int,
+    'despatchedCount', COUNT(*) FILTER (WHERE status = 'DESPATCHED')::int,
+    'paidCount', COUNT(*) FILTER (WHERE payment_status = 'paid')::int,
+    'unpaidCount', COUNT(*) FILTER (WHERE payment_status = 'unpaid')::int,
+    'shopCount', (SELECT COUNT(*)::int FROM public.user_profiles)
+  )
+  INTO v_totals
+  FROM public.orders o
+  WHERE o.created_at >= p_since
+    AND (p_until IS NULL OR o.created_at < p_until);
+
+  SELECT COALESCE(
+    jsonb_agg(to_jsonb(s.*) ORDER BY s."orderCount" DESC),
+    '[]'::jsonb
+  )
+  INTO v_shops
+  FROM (
     SELECT
       o.user_id AS "shopId",
       COALESCE(
@@ -86,16 +88,20 @@ BEGIN
     WHERE o.created_at >= p_since
       AND (p_until IS NULL OR o.created_at < p_until)
     GROUP BY o.user_id, up.email, up.mobile
-    ORDER BY COUNT(*) DESC
-  )
-  SELECT to_jsonb(totals.*) INTO v_totals FROM totals;
-  SELECT COALESCE(jsonb_agg(to_jsonb(per_shop.*)), '[]'::jsonb) INTO v_shops FROM per_shop;
+  ) s;
 
   RETURN jsonb_build_object(
     'since', p_since,
     'until', p_until,
-    'totals', v_totals,
-    'shops', v_shops
+    'totals', COALESCE(v_totals, jsonb_build_object(
+      'orderCount', 0,
+      'pendingCount', 0,
+      'despatchedCount', 0,
+      'paidCount', 0,
+      'unpaidCount', 0,
+      'shopCount', (SELECT COUNT(*)::int FROM public.user_profiles)
+    )),
+    'shops', COALESCE(v_shops, '[]'::jsonb)
   );
 END;
 $$;
