@@ -30,6 +30,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION public.is_platform_ops() FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.is_platform_ops() FROM anon;
 GRANT EXECUTE ON FUNCTION public.is_platform_ops() TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.platform_ops_overview(
@@ -100,6 +101,7 @@ END;
 $$;
 
 REVOKE ALL ON FUNCTION public.platform_ops_overview(timestamptz, timestamptz) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.platform_ops_overview(timestamptz, timestamptz) FROM anon;
 GRANT EXECUTE ON FUNCTION public.platform_ops_overview(timestamptz, timestamptz) TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.platform_ops_shops()
@@ -149,6 +151,7 @@ END;
 $$;
 
 REVOKE ALL ON FUNCTION public.platform_ops_shops() FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.platform_ops_shops() FROM anon;
 GRANT EXECUTE ON FUNCTION public.platform_ops_shops() TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.platform_ops_orders(
@@ -233,6 +236,7 @@ END;
 $$;
 
 REVOKE ALL ON FUNCTION public.platform_ops_orders(timestamptz, timestamptz, uuid, text, text, int, int) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.platform_ops_orders(timestamptz, timestamptz, uuid, text, text, int, int) FROM anon;
 GRANT EXECUTE ON FUNCTION public.platform_ops_orders(timestamptz, timestamptz, uuid, text, text, int, int) TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.platform_ops_order_get(p_id uuid)
@@ -287,4 +291,5 @@ END;
 $$;
 
 REVOKE ALL ON FUNCTION public.platform_ops_order_get(uuid) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.platform_ops_order_get(uuid) FROM anon;
 GRANT EXECUTE ON FUNCTION public.platform_ops_order_get(uuid) TO authenticated;
