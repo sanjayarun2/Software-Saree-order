@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard/
+Disallow: /orders/
+Disallow: /add-order/
+Disallow: /edit-order/
+Disallow: /messages/
+Disallow: /products/
+Disallow: /product-codes/
+Disallow: /reports/
+Disallow: /settings/
+Disallow: /admin/
+Disallow: /auth/
+Disallow: /logout/
+Disallow: /check-connection/
+Disallow: /complete-mobile/
+Disallow: /reset-password/
+Disallow: /forgot-password/
+Disallow: /test-pdf/
+
+Sitemap: https://orderbook.velosoft.in/sitemap.xml

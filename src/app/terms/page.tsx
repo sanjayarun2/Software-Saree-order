@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service · Velo",
-  description: "Terms of Service for the Velo saree order app.",
+  title: "Terms of Service",
+  description: "Terms of Service for Saree Order Book (Velo) by Velosoft: accounts, acceptable use, messaging features and subscriptions.",
 };
 
 export default function TermsPage() {

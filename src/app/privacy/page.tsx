@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy · Velo",
-  description: "Privacy Policy for the Velo saree order app and messaging features.",
+  title: "Privacy Policy",
+  description: "How Saree Order Book (Velo) by Velosoft collects, uses and protects your data, including messaging features and saree order records.",
 };
 
 export default function PrivacyPage() {
